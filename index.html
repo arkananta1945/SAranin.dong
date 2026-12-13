@@ -272,11 +272,11 @@ document.querySelectorAll(".feedback-form").forEach(form=>{
     button.textContent = "Menyimpan ke database…";
 
     try{
-      await addDoc(collection(db,"aspirasi"),{
-        type,
-        message,
-        createdAt:serverTimestamp()
-      });
+      await addDoc(collection(db, "aspirasi"), {
+  type: "saran",
+  message: isiPesan,
+  createdAt: serverTimestamp()
+});
       textarea.value = "";
       count.textContent = "0";
       showStatus(status,"Berhasil dikirim dan tersimpan di pusat data. Terima kasih!");
